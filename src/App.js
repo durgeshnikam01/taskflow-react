@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
-
+import React, { useState, useEffect } from "react";
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
+import Navbar from "./components/Navbar";
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const storedLogin = localStorage.getItem("isLoggedIn");
+
+    if(storedLogin === "true"){
+      setIsLoggedIn(true);
+    }
+  }, []);
+
+ return (
+  <div>
+
+    <Navbar 
+      isLoggedIn={isLoggedIn} 
+      setIsLoggedIn={setIsLoggedIn} 
+    />
+
+    {isLoggedIn ? 
+      <Dashboard setIsLoggedIn={setIsLoggedIn}/> 
+      : 
+      <Login setIsLoggedIn={setIsLoggedIn} />
+    }
+
+  </div>
+);
 }
 
 export default App;
